@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Gorilla Tag Copy</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-physics-system@4.0.1/dist/aframe-physics-system.min.js"></script>
+  </head>
+  <body>
+    <a-scene physics="gravity: -9.8" vr-mode-ui="enabled: true">
+
+      <!-- Player -->
+      <a-entity id="player" position="0 1.6 0" dynamic-body>
+        <a-camera wasd-controls-enabled="false" look-controls-enabled="true"></a-camera>
+
+        <!-- Hands -->
+        <a-entity id="leftHand" hand-controls="left" 
+                  oculus-touch-controls="hand: left" 
+                  vive-controls="hand: left"></a-entity>
+        <a-entity id="rightHand" hand-controls="right" 
+                  oculus-touch-controls="hand: right" 
+                  vive-controls="hand: right"></a-entity>
+      </a-entity>
+
+      <!-- Floor -->
+      <a-plane rotation="-90 0 0" width="50" height="50" color="#4CAF50" static-body></a-plane>
+
+      <!-- Obstacles / Platforms -->
+      <a-box position="0 1 -5" depth="2" height="2" width="2" color="#8B4513" static-body></a-box>
+      <a-box position="2 2 -8" depth="2" height="0.5" width="2" color="#8B4513" static-body></a-box>
+      <a-box position="-3 1 -10" depth="2" height="2" width="2" color="#8B4513" static-body></a-box>
+
+      <!-- Walls -->
+      <a-box position="0 2 -15" width="20" height="4" depth="0.5" color="#222" static-body></a-box>
+      <a-box position="0 2 15" width="20" height="4" depth="0.5" color="#222" static-body></a-box>
+      <a-box position="10 2 0" width="0.5" height="4" depth="30" color="#222" static-body></a-box>
+      <a-box position="-10 2 0" width="0.5" height="4" depth="30" color="#222" static-body></a-box>
+
+      <!-- Sky -->
+      <a-sky color="#87CEEB"></a-sky>
+
+    </a-scene>
+  </body>
+</html>
